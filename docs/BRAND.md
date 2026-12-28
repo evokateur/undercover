@@ -10,22 +10,23 @@ From Google Fonts:
 
 ## Colors
 
-- **Primary**: Sea Green `#06D6A0`, Midnight text
-- **Secondary**: Marigold `#FFC145`, Midnight text
-- **Tertiary**: Coral `#F78C6B`, Midnight text
-- **Information**: Cerulean `#118AB2`, white text
-- **Highlight or alert**: Raspberry `#EF476F`, white text
+- **Primary**: Air Force Blue `#4C86A8`, black text
+- **Secondary**: Light Gold `#E1DD8F`, black text
+- **Tertiary**: Light Coral `#E0777D`, black text
+- **Fourth chart series**: Soft Sage `#89B58C`, Midnight text
+- **Information**: Cerulean `#477890`, white text
+- **Highlight or alert**: Burnt Rose `#8E3B46`, white text
 - **Ink on light backgrounds**: Midnight `#073B4C`
 - **Ink on dark backgrounds**: Sea Mist `#CDD8DB`
 
-Use Sea Green, Marigold and Coral when three things sit side by side, such as a claim's states or chart series. Add Cerulean fourth and Raspberry fifth.
+Use Air Force Blue, Light Gold and Light Coral when three things sit side by side, such as a claim's states or chart series. Add Soft Sage fourth and Burnt Rose fifth.
 
 ## Surfaces
 
 - **Light mode**: page background `#F0F4F5`, white panels and cards
 - **Dark mode**: page background `#04232E`, black panels and cards
 
-Panels are rounded with no outline. Sea Green and Marigold are too bright for small text, so darken them for headings and body text on light backgrounds and lighten them on dark ones.
+Panels are rounded with no outline. For small text in an accent color, darken it on light backgrounds or lighten it on dark ones as needed for 4.5:1 contrast.
 
 ## Avoid
 

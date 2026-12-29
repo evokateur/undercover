@@ -15,3 +15,15 @@ echo " uv run --with jupyter jupyter lab"
 echo
 echo "To launch nvim in the uv environment (for molten.nvim):"
 echo " uv run nvim"
+
+echo "Installing Node dependencies and Playwright.."
+# Playwright 1.63 omits Ventura from its downloads, but its macOS 14 build runs on 13.
+if [[ $OSTYPE == darwin* && $(sw_vers -productVersion) == 13.* ]]; then
+  platform=mac14
+  if [[ $(uname -m) == arm64 ]]; then
+    platform=mac14-arm64
+  fi
+  PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="$platform" npm install
+else
+  npm install
+fi

@@ -8,7 +8,7 @@ if [[ -L .venv ]]; then
 fi
 
 echo "Making sure you have the latest version of uv.."
-uv self update || echo "Continuing with the installed version of uv." >&2
+uv self update
 
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
 if [[ -f .venv/bin/pytest ]] && grep -Fq '/.venv/bin/python' .venv/bin/pytest &&

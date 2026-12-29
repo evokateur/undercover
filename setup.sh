@@ -1,13 +1,22 @@
 #!/bin/bash
+set -e
+cd -P "$(dirname "${BASH_SOURCE[0]}")"
+
+if [[ -L .venv ]]; then
+  echo "Cannot clear .venv because it is a symbolic link." >&2
+  exit 1
+fi
 
 echo "Making sure you have the latest version of uv.."
-uv self update
+uv self update || echo "Continuing with the installed version of uv." >&2
 
-echo "Running uv sync to install dependencies.."
+echo "Recreating .venv and installing dependencies.."
+export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
+uv venv --clear .venv
 uv sync
 
-echo "Installing Jupyter kernel spec for $(pwd)/.venv.."
-uv run python -m ipykernel install --user --env VIRTUAL_ENV "$(pwd)/.venv" --name=undercover --display-name "Undercover"
+echo "Installing Jupyter kernel spec for $UV_PROJECT_ENVIRONMENT.."
+uv run python -m ipykernel install --user --env VIRTUAL_ENV "$UV_PROJECT_ENVIRONMENT" --name=undercover --display-name "Undercover"
 echo "Use the 'undercover' kernel in Jupyter notebooks."
 echo
 echo "To launch Jupyter Lab in the uv environment:"

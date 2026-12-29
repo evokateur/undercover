@@ -3,16 +3,22 @@ set -e
 cd -P "$(dirname "${BASH_SOURCE[0]}")"
 
 if [[ -L .venv ]]; then
-  echo "Cannot clear .venv because it is a symbolic link." >&2
+  echo "Cannot manage .venv because it is a symbolic link." >&2
   exit 1
 fi
 
 echo "Making sure you have the latest version of uv.."
 uv self update || echo "Continuing with the installed version of uv." >&2
 
-echo "Recreating .venv and installing dependencies.."
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
-uv venv --clear .venv
+if [[ -f .venv/bin/pytest ]] && grep -Fq '/.venv/bin/python' .venv/bin/pytest &&
+   ! grep -Fq "$UV_PROJECT_ENVIRONMENT/bin/python" .venv/bin/pytest; then
+  backup=$(mktemp -d .venv-backup.XXXXXXXX)
+  mv .venv "$backup/"
+  echo "Moved the stale environment to $backup/.venv"
+fi
+
+echo "Running uv sync to install dependencies.."
 uv sync
 
 echo "Installing Jupyter kernel spec for $UV_PROJECT_ENVIRONMENT.."

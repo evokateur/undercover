@@ -34,17 +34,17 @@ Each build day has a brief in `labs/`, which the student copies into `docs/` at 
 
 The pilot's agent runs from the command line, as the lectures show: `uv run -m agent` works every waiting claim in queue order, and `uv run -m agent CLM-1001` works one claim. Both go in `docs/STATUS.md` with the other commands.
 
-| Day | Brief in `labs/` | Copied to | What the build adds |
-|---|---|---|---|
-| Week 1 Day 3 | none | `docs/SPEC.md` is the brief | The pilot: the backend, the dashboard and a first agent |
-| Week 1 Day 5 | `week1day5_product_HARNESS.md` | `docs/HARNESS.md` | The agent's harness: its tools, middleware and instructions |
-| Week 2 Day 3 | `week2day3_product_DURABLE.md` | `docs/DURABLE.md` | Durable state: Supabase and the claim agent as a LangGraph graph |
-| Week 2 Day 4 | `week2day4_product_SWARM.md` | `docs/SWARM.md` | A dispatcher with a swarm of claim agents, and evaluations |
-| Week 2 Day 5 | `week2day5_product_IMPROVE.md` | `docs/IMPROVE.md` | The agent's configuration in versions, an improver agent and sign-in |
-| Week 3 Day 2 | `week3day2_product_SECURE.md` | `docs/SECURE.md` | The agent's API key, a check for hidden instructions, and the app ready for AWS Lambda |
-| Week 3 Day 3 | `week3day3_product_CONTEXT.md` | `docs/CONTEXT.md` | The context layer, the agent's memory and the AgentCore Gateway |
-| Week 3 Day 4 | `week3day4_product_RUNTIME.md` | `docs/RUNTIME.md` | The agent as an AgentCore app on AgentCore Runtime, and sending decisions back |
-| Week 3 Day 5 | `week3day5_product_COPILOT.md` | `docs/COPILOT.md` | The UnderCover Copilot, a chat for handlers in the dashboard |
+| Day          | Brief in `labs/`               | Copied to                   | What the build adds                                                                    |
+| ------------ | ------------------------------ | --------------------------- | -------------------------------------------------------------------------------------- |
+| Week 1 Day 3 | none                           | `docs/SPEC.md` is the brief | The pilot: the backend, the dashboard and a first agent                                |
+| Week 1 Day 5 | `week1day5_product_HARNESS.md` | `docs/HARNESS.md`           | The agent's harness: its tools, middleware and instructions                            |
+| Week 2 Day 3 | `week2day3_product_DURABLE.md` | `docs/DURABLE.md`           | Durable state: Supabase and the claim agent as a LangGraph graph                       |
+| Week 2 Day 4 | `week2day4_product_SWARM.md`   | `docs/SWARM.md`             | A dispatcher with a swarm of claim agents, and evaluations                             |
+| Week 2 Day 5 | `week2day5_product_IMPROVE.md` | `docs/IMPROVE.md`           | The agent's configuration in versions, an improver agent and sign-in                   |
+| Week 3 Day 2 | `week3day2_product_SECURE.md`  | `docs/SECURE.md`            | The agent's API key, a check for hidden instructions, and the app ready for AWS Lambda |
+| Week 3 Day 3 | `week3day3_product_CONTEXT.md` | `docs/CONTEXT.md`           | The context layer, the agent's memory and the AgentCore Gateway                        |
+| Week 3 Day 4 | `week3day4_product_RUNTIME.md` | `docs/RUNTIME.md`           | The agent as an AgentCore app on AgentCore Runtime, and sending decisions back         |
+| Week 3 Day 5 | `week3day5_product_COPILOT.md` | `docs/COPILOT.md`           | The UnderCover Copilot, a chat for handlers in the dashboard                           |
 
 - Build only what the documents in `docs/` ask for. A brief in `labs/` is part of the build only once it's in `docs/`. Don't build ahead for a later day, even though you know what's coming.
 - Each brief builds on the product as it stands, which may be the student's own build or Ed's. Where a brief's notes on an earlier build don't match the code, follow their intent.
@@ -86,7 +86,15 @@ Week 3's labs create resources on AWS. Remind the student to run the teardown at
 
 `main` has everything up to the start of the Week 1 Day 3 build: the setup, the labs and briefs, the guides, the data, and the product's documents and skeleton. Each build day also has Ed's build on two branches: `week<N>day<N>-start`, his build so far with the day's brief in `docs/`, and `week<N>day<N>-end`, his build at the end of the day. Week 1 Day 3 has only `week1day3-end`.
 
-The student can always switch to Ed's build instead of building, for example with `git checkout week2day3-end`. The course always uses `git checkout` to change branches, never `git switch`, so do the same. They should commit their own work before they switch. After a switch, run `uv sync` and `npm install`; `docs/STATUS.md` on that branch says how to run it. `.env` isn't in git, so it stays as it is.
+The student can always switch to Ed's build instead of building, for example with `git checkout week2day3-end`. The course always uses `git checkout` to change branches, never `git switch`, so do the same. They should commit their own work before they switch. `docs/STATUS.md` on that branch says how to run it. `.env` isn't in git, so it stays as it is.
+
+After a switch, run `uv sync`, then install Node dependencies. On macOS 13 Ventura, follow the Playwright Chromium workaround in `setup.sh`. Choose the command by OS and `uname -m` output.
+
+- Ventura, `x86_64` — `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=mac14 npm install`
+- Ventura, `arm64` — `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=mac14-arm64 npm install`
+- All other systems — `npm install`
+
+Keep the override local to the install command. Run `npm run check` without it.
 
 When you're building with the student, build from the documents in `docs/`, not from Ed's build. Don't look at his branches before you plan or while the work is going well. If you get stuck, use the day's `-end` branch as a reference implementation: see how it handled the part you're stuck on, and tell the student you looked. You can read it without switching branches:
 
